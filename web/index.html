@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevención de Violencia Juvenil | Espacio Seguro</title>
+    <style>
+        /* Estilos Globales y Paleta de Colores */
+        :root {
+            --primary-color: #4a5568;
+            --accent-color: #6b46c1;
+            --danger-color: #e53e3e;
+            --bg-light: #f7fafc;
+            --text-dark: #2d3748;
+            --text-light: #ffffff;
+            --success-color: #38a169;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Botón de Salida Rápida (Privacidad) */
+        .btn-panic {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--danger-color);
+            color: var(--text-light);
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+        .btn-panic:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--text-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: var(--accent-color);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%), url('img/OIP (6).jfif');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--text-light);
+            color: var(--accent-color);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            background-color: #edf2f7;
+        }
+
+        /* Contenedor de Secciones */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Cuadrícula de Recursos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--text-light);
+            padding: 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Registro y Comentarios */
+        .form-section {
+            background: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #5534a5;
+        }
+
+        .message-box {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .message-success {
+            background-color: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #38a169;
+        }
+
+        .message-error {
+            background-color: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #e53e3e;
+        }
+
+        .comments-list {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3182ce;
+        }
+
+        .comment-meta {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .comment-user {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Sección de Emergencia */
+        .emergency-box {
+            background-color: #fffaf0;
+            border: 2px dashed #dd6b20;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .emergency-box h2 {
+            color: #dd6b20;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background-color: #2d3748;
+            color: #a0aec0;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://www.google.com" class="btn-panic">(Salida Rápida)</a>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Espacio Seguro</div>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#informate">Información</a>
+                <a href="#ayuda">Buscar Ayuda</a>
+                <a href="#registro">Unirse</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu voz importa. Construyamos un entorno seguro.</h1>
+            <p>Un espacio dedicado a la prevención de la violencia, el apoyo mutuo y la resolución pacífica de conflictos entre jóvenes.</p>
+            <a href="#ayuda" class="cta-button">¿Necesitas ayuda o hablar con alguien?</a>
+        </div>
+    </section>
+
+    <section id="informate" class="container">
+        <h2 class="section-title">Aprende a Identificar</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="img/OIP.jfif" alt="Acoso Escolar" class="card-img">
+                <div class="card-content">
+                    <h3>Acoso Escolar y Ciberacoso</h3>
+                    <p>El maltrato físico, verbal o digital no es un juego. Identificar las conductas de aislamiento o burla a tiempo nos permite intervenir y apoyar a quien lo sufre.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="img/OIP (4).jfif" alt="Relaciones Saludables" class="card-img">
+                <div class="card-content">
+                    <h3>Relaciones Saludables</h3>
+                    <p>El respeto y la confianza son la base de toda relación. Aprende a reconocer las señales de control, celos excesivos o manipulación en el noviazgo.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="img/OIP (5).jfif" alt="Resolución de Conflictos" class="card-img">
+                <div class="card-content">
+                    <h3>Resolución de Conflictos</h3>
+                    <p>El desacuerdo es natural, la violencia no. Fomentamos el diálogo, la mediación y la empatía como las herramientas más poderosas para resolver diferencias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid #e2e8f0; max-width: 1200px; margin: 0 auto;">
+
+    <section id="ayuda" class="container">
+        <h2 class="section-title">Canales de Apoyo y Orientación</h2>
+        <p style="text-align: center; max-width: 700px; margin: -20px auto 40px auto; color: #718096;">
+            Si estás pasando por una situación difícil o conoces a alguien que necesita apoyo, no estás solo. Existen profesionales listos para escucharte de forma confidencial.
+        </p>
+        
+        <div class="grid">
+            <div class="card" style="border-top-color: #3182ce;">
+                <img src="img/OIP (1).jfif" alt="Líneas de Atención" class="card-img">
+                <div class="card-content">
+                    <h3>Líneas de Atención Telefónica</h3>
+                    <p>Encuentra los números gratuitos de orientación psicológica y emergencias de tu localidad. Tu llamada es completamente confidencial.</p>
+                </div>
+            </div>
+            <div class="card" style="border-top-color: #3182ce;">
+                <img src="img/OIP (2).jfif" alt="Orientación en Línea" class="card-img">
+                <div class="card-content">
+                    <h3>Orientación en Línea</h3>
+                    <p>Si prefieres no hablar por teléfono, existen servicios de chat y mensajería segura atendidos por profesionales de la salud mental y trabajo social.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="emergency-box">
+            <img src="img/OIP (3).jfif" alt="Alerta" style="max-width: 200px; border-radius: 5px; margin-bottom: 15px;">
+            <h2>¿Te encuentras en una situación de peligro inmediato?</h2>
+            <p>Por favor, comunícate directamente con las autoridades locales o los servicios de emergencia de tu país (como el 911, 112 o el número de emergencia correspondiente).</p>
+        </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid #e2e8f0; max-width: 1200px; margin: 0 auto;">
+
+    <section id="registro" class="container">
+        <h2 class="section-title">Únete a la Comunidad</h2>
+        <div class="form-section">
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="reg-username">Nombre de Usuario</label>
+                    <input type="text" id="reg-username" placeholder="Ej. ReyDeReyes" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Crear Cuenta</button>
+            </form>
+            <div id="reg-message" class="message-box"></div>
+        </div>
+    </section>
+
+    <section class="container" style="padding-top: 0;">
+        <div class="form-section" style="max-width: 500px;">
+            <h3 style="margin-bottom: 15px; color: var(--primary-color);">Espacio de Opinión</h3>
+            <form id="comment-form">
+                <div class="form-group">
+                    <label for="com-username">Tu Usuario:</label>
+                    <input type="text" id="com-username" placeholder="Tu alias registrado..." required>
+                </div>
+                <div class="form-group">
+                    <label for="com-text">Comentario:</label>
+                    <textarea id="com-text" placeholder="Escribe tu comentario aquí..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: #3182ce;">Publicar Comentario</button>
+            </form>
+            <div id="com-message" class="message-box"></div>
+            <div class="comments-list" id="comments-container"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Espacio Seguro - Iniciativa de Prevención y Concienciación Juvenil.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #718096;">La información contenida en este sitio es de carácter educativo y de orientación. No sustituye la atención médica o psicológica profesional.</p>
+    </footer>
+
+    <script>
+        const SUPABASE_URL = "https://cbvektyvawsxsqgluviu.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_4rXwmeYs4Nx97v3Ds4UjHA_0pueRYpj";
+
+        async function supabaseRequest(table, method, data = null, queryParams = "") {
+            const url = `${SUPABASE_URL}/rest/v1/${table}${queryParams}`;
+            const headers = {
+                "apikey": SUPABASE_KEY,
+                "Authorization": `Bearer ${SUPABASE_KEY}`,
+                "Content-Type": "application/json",
+                "Prefer": method === "POST" ? "return=representation" : ""
+            };
+
+            const options = { method, headers };
+            if (data) options.body = JSON.stringify(data);
+
+            const response = await fetch(url, options);
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || "Error en el servidor.");
+            }
+            return response.json();
+        }
+
+        // Registrar usuario
+        document.getElementById("auth-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const msgBox = document.getElementById("reg-message");
+            msgBox.style.display = "none";
+
+            const username = document.getElementById("reg-username").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const password = document.getElementById("reg-password").value;
+
+            try {
+                await supabaseRequest("usuarios", "POST", { username, email, password });
+                msgBox.className = "message-box message-success";
+                msgBox.innerText = "¡Cuenta creada con éxito!";
+                msgBox.style.display = "block";
+                document.getElementById("auth-form").reset();
+            } catch (error) {
+                msgBox.className = "message-box message-error";
+                msgBox.innerText = "Error: " + error.message;
+                msgBox.style.display = "block";
+            }
+        });
+
+        // Cargar comentarios
+        async function loadComments() {
+            const container = document.getElementById("comments-container");
+            try {
+                const data = await supabaseRequest("comentarios", "GET", null, "?select=*&order=id.desc");
+                if (data.length === 0) {
+                    container.innerHTML = `<p style="color: #a0aec0; text-align: center; margin-top: 15px;">No hay comentarios aún.</p>`;
+                    return;
+                }
+                container.innerHTML = data.map(c => `
+                    <div class="comment-item">
+                        <div class="comment-meta">
+                            Por <span class="comment-user">@${escapeHTML(c.username)}</span>
+                        </div>
+                        <div style="font-size: 0.95rem;">${escapeHTML(c.comentario)}</div>
+                    </div>
+                `).join("");
+            } catch (error) {
+                container.innerHTML = `<p style="color: #e53e3e; text-align: center;">Error al cargar comentarios.</p>`;
+            }
+        }
+
+        // Publicar comentario
+        document.getElementById("comment-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const msgBox = document.getElementById("com-message");
+            msgBox.style.display = "none";
+
+            const username = document.getElementById("com-username").value.trim();
+            const comentario = document.getElementById("com-text").value.trim();
+
+            try {
+                await supabaseRequest("comentarios", "POST", { username, comentario });
+                msgBox.className = "message-box message-success";
+                msgBox.innerText = "¡Comentario agregado!";
+                msgBox.style.display = "block";
+                document.getElementById("comment-form").reset();
+                loadComments();
+                setTimeout(() => msgBox.style.display = "none", 3000);
+            } catch (error) {
+                msgBox.className = "message-box message-error";
+                msgBox.innerText = "Error: " + error.message;
+                msgBox.style.display = "block";
+            }
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+        }
+
+        window.addEventListener("DOMContentLoaded", loadComments);
+    </script>
+</body>
+</html>
